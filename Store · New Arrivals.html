@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Store · New Arrivals</title>
+<meta name="description" content="Everyday clothing with honest prices. Order on WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --red: #f2140c;
+    --ink: #1a1a1a;
+    --paper: #f7f3ee;
+    --muted: #6b6660;
+    --line: #e4ddd3;
+    --wa: #25D366;
+    --wa-dark: #1ebe5b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-family: "Anton", Impact, sans-serif; font-size: 22px; letter-spacing: .02em; text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+  .nav-links a { text-decoration: none; opacity: .8; }
+  .nav-links a:hover { opacity: 1; color: var(--red); }
+  @media (max-width: 620px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--red);
+    color: var(--paper);
+    padding: 80px 24px 96px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; gap: 40px; align-items: center; grid-template-columns: 1.1fr .9fr; }
+  @media (max-width: 800px) { .hero-inner { grid-template-columns: 1fr; } }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+  .hero h1 {
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(64px, 12vw, 150px);
+    line-height: .9;
+    text-transform: uppercase;
+    margin: 14px 0 22px;
+    animation: rise .8s cubic-bezier(.2,.75,.2,1) both;
+  }
+  .hero p.lead { font-size: clamp(16px, 2vw, 19px); max-width: 30em; font-weight: 500; }
+  .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-art { display: flex; justify-content: center; animation: rise .9s .15s cubic-bezier(.2,.75,.2,1) both; }
+  .hero-art svg { width: min(340px, 80%); height: auto; }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 22px; border-radius: 999px;
+    font: inherit; font-weight: 700; font-size: 15px;
+    text-decoration: none; border: 2px solid transparent; cursor: pointer;
+    transition: transform .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-dark { background: var(--ink); color: var(--paper); }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-wa:hover { background: var(--wa-dark); }
+  .btn-outline { border-color: currentColor; color: inherit; background: transparent; }
+  .btn-small { padding: 10px 16px; font-size: 14px; width: 100%; }
+  .wa-icon { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 84px 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 52px); text-transform: uppercase; line-height: 1; margin-bottom: 10px; }
+  .sub { color: var(--muted); margin-bottom: 38px; }
+
+  /* ---------- Products ---------- */
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .card { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -18px rgba(0,0,0,.25); }
+  .thumb { aspect-ratio: 3 / 4; display: grid; place-items: center; position: relative; }
+  .thumb svg { width: 62%; height: auto; }
+  .tag { position: absolute; top: 12px; left: 12px; background: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+  .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .card h3 { font-size: 17px; line-height: 1.25; }
+  .price { font-weight: 700; white-space: nowrap; }
+  .desc { font-size: 14px; color: var(--muted); }
+  .size-row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; margin-top: auto; }
+  select {
+    font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: #fff; flex: 1;
+  }
+  .card .btn { margin-top: 4px; }
+
+  /* ---------- Location ---------- */
+  .loc { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .loc-grid { display: grid; gap: 40px; grid-template-columns: 1fr 1fr; align-items: center; }
+  @media (max-width: 800px) { .loc-grid { grid-template-columns: 1fr; } }
+  .info { display: grid; gap: 22px; }
+  .info-row { display: flex; gap: 14px; }
+  .info-row .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--red); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+  .info-row .ico svg { width: 20px; height: 20px; }
+  .info-row strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .map-box { border-radius: 18px; overflow: hidden; background: var(--paper); border: 1px solid var(--line); aspect-ratio: 4 / 3; position: relative; }
+  .map-box svg { width: 100%; height: 100%; }
+  .map-pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); margin-bottom: 26px; }
+
+  footer { padding: 28px 24px; text-align: center; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<!-- ============ EDIT YOUR DETAILS HERE ============ -->
+<script>
+const STORE = {
+  name: "Store",
+  whatsapp: "919999999999",            // country code + number, no "+" or spaces
+  address: "12 MG Road, Near City Mall, Bengaluru, Karnataka 560001",
+  hours: "Mon–Sat 10:00–21:00 · Sun 11:00–18:00",
+  mapsLink: "https://maps.google.com/?q=MG+Road+Bengaluru",
+  currency: "INR",
+  products: [
+    { id: "linen-shirt",  name: "Linen Overshirt",          price: 1499, sizes: ["S","M","L","XL"],  desc: "Breathable relaxed-fit linen in sand beige.",       color: "#d9c7a7", tag: "New" },
+    { id: "denim-jacket", name: "Washed Denim Jacket",      price: 2299, sizes: ["S","M","L","XL","XXL"], desc: "Classic trucker cut with a soft, broken-in wash.", color: "#8fa8c4", tag: "Bestseller" },
+    { id: "cotton-tee",   name: "Heavyweight Cotton Tee",   price: 699,  sizes: ["XS","S","M","L","XL","XXL"], desc: "240 GSM organic cotton with a boxy fit.",  color: "#eeece8", tag: "" },
+    { id: "cargo-pants",  name: "Utility Cargo Pants",      price: 1899, sizes: ["28","30","32","34","36"], desc: "Tapered cargo pants with four deep pockets.",    color: "#6b7257", tag: "" },
+    { id: "knit-sweater", name: "Chunky Knit Sweater",      price: 1799, sizes: ["S","M","L","XL"],  desc: "Oversized cable knit in warm oat tones.",          color: "#d8c9b0", tag: "New" },
+    { id: "summer-dress", name: "Floral Summer Dress",      price: 1299, sizes: ["XS","S","M","L"],  desc: "Lightweight midi dress with a tie-back waist.",    color: "#f0b7a1", tag: "" }
+  ]
+}
+</script>
+
+<nav>
+  <a class="brand" href="#top" id="brand"></a>
+  <div class="nav-links">
+    <a href="#shop">Shop</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="btn btn-dark btn-small" style="width:auto;padding:10px 16px" id="nav-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">New season is here</div>
+      <h1>New<br/>Arrivals</h1>
+      <p class="lead" id="hero-lead"></p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#shop">Shop now</a>
+        <a class="btn btn-outline" id="hero-wa" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <!-- Hanger illustration -->
+      <svg viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 80 a22 22 0 1 0 -22 -22" />
+        <path d="M150 80 V108" />
+        <path d="M150 108 L30 190 Q20 198 34 206 L266 206 Q280 198 270 190 Z" fill="#f7f3ee" fill-opacity=".15"/>
+        <path d="M150 124 L84 176 M150 124 L216 176" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="shop">
+  <div class="wrap">
+    <h2>Shop the collection</h2>
+    <p class="sub">Pick your size, tap “Order on WhatsApp”, and we'll confirm stock and delivery.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap loc-grid">
+    <div class="info">
+      <h2>Visit the store</h2>
+      <div class="info-row">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div><strong>Address</strong><span id="addr"></span></div>
+      </div>
+      <div class="info-row">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><strong>Opening hours</strong><span id="hours"></span></div>
+      </div>
+      <div>
+        <a class="btn btn-dark" id="dir" href="#" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+    <div class="map-box" aria-hidden="true">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="300" fill="#efe9df"/>
+        <path d="M0 120 H400 M0 210 H400 M120 0 V300 M280 0 V300" stroke="#fff" stroke-width="14"/>
+        <path d="M0 60 L400 170" stroke="#fff" stroke-width="8"/>
+        <rect x="150" y="150" width="50" height="40" rx="6" fill="#d9d2c6"/>
+        <rect x="300" y="30" width="60" height="50" rx="6" fill="#d9d2c6"/>
+        <rect x="20" y="240" width="70" height="40" rx="6" fill="#d9d2c6"/>
+      </svg>
+      <svg class="map-pin" width="44" height="54" viewBox="0 0 44 54"><path d="M22 0C10 0 0 9.8 0 22c0 16 22 32 22 32s22-16 22-32C44 9.8 34 0 22 0z" fill="#f2140c"/><circle cx="22" cy="22" r="8" fill="#fff"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Questions? Message us.</h2>
+    <p>Sizes, stock, delivery. We reply on WhatsApp.</p>
+    <a class="btn btn-wa" style="font-size:17px;padding:16px 26px" id="contact-wa" href="#" target="_blank" rel="noopener">
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> <span id="foot-name"></span></footer>
+
+<script>
+  const $ = (id) => document.getElementById(id)
+  const fmt = (n) => new Intl.NumberFormat("en-IN", { style: "currency", currency: STORE.currency, maximumFractionDigits: 0 }).format(n)
+  const wa = (msg) => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`
+
+  // Fill text from the store config
+  $("brand").textContent = STORE.name
+  $("foot-name").textContent = STORE.name
+  $("year").textContent = new Date().getFullYear()
+  $("addr").textContent = STORE.address
+  $("hours").textContent = STORE.hours
+  $("dir").href = STORE.mapsLink
+  $("hero-lead").textContent = `${STORE.name}: everyday clothing with honest prices. Visit us in store or order on WhatsApp.`
+  const generalMsg = "Hi! I have a question about your clothes."
+  $("nav-wa").href = wa(generalMsg)
+  $("hero-wa").href = wa(generalMsg)
+  $("contact-wa").href = wa(generalMsg)
+
+  // Product cards: a simple tee-shaped illustration in each product's colour
+  const shirtSvg = (c) => `
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M68 28 L40 46 L14 80 L40 96 L52 80 L52 176 L148 176 L148 80 L160 96 L186 80 L160 46 L132 28 Q100 46 68 28 Z" fill="${c}" stroke="rgba(0,0,0,.12)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M68 28 Q100 52 132 28" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+    </svg>`
+
+  const grid = $("grid")
+  STORE.products.forEach((p) => {
+    const card = document.createElement("article")
+    card.className = "card"
+    const sizeOptions = p.sizes.map((s) => `<option>${s}</option>`).join("")
+    card.innerHTML = `
+      <div class="thumb" style="background:${p.color}20">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+        ${shirtSvg(p.color)}
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <h3>${p.name}</h3>
+          <span class="price">${fmt(p.price)}</span>
+        </div>
+        <p class="desc">${p.desc}</p>
+        <label class="size-row">Size
+          <select aria-label="Size for ${p.name}">${sizeOptions}</select>
+        </label>
+        <a class="btn btn-wa btn-small" target="_blank" rel="noopener">
+          <svg class="wa-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+          Order on WhatsApp
+        </a>
+      </div>`
+    const select = card.querySelector("select")
+    const link = card.querySelector("a")
+    const setLink = () => {
+      link.href = wa(`Hi! I'd like to order the ${p.name} in size ${select.value} (${fmt(p.price)}). Is it available?`)
+    }
+    select.addEventListener("change", setLink)
+    setLink()
+    grid.appendChild(card)
+  })
+</script>
+
+</body>
+</html>
